@@ -25,7 +25,7 @@
     "ingest": "pnpm --filter @recallradar/api ingest",
     "deploy:api": "pnpm --filter @recallradar/api deploy",
     "deploy:web": "pnpm --filter @recallradar/web deploy",
-    "openspec:validate": "openspec validate add-recallradar-mvp --strict"
+    "openspec:validate": "openspec validate --specs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
