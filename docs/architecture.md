@@ -153,6 +153,46 @@ Cloudflare free tier: Workers (`apps/api`) with a daily Cron Trigger, D1 for rec
 Pages for the static PWA (`apps/web`). Configuration lives in `apps/api/wrangler.toml`
 and the Pages deploy script; no secrets are committed.
 
+## Modularity and acceptance checks
+
+Dependency direction is also proven by building the API with the web app absent.
+These are the checks for this change, with the observed results.
+
+1. The API builds when `apps/web` is moved aside:
+
+   ```sh
+   tmp=$(mktemp -d)
+   mv apps/web "$tmp/web"
+   pnpm --filter @recallradar/api build
+   mv "$tmp/web" apps/web
+   rmdir "$tmp"
+   git status --short
+   ```
+
+   Observed: the worker built with `wrangler deploy --dry-run --outdir dist`
+   (`Total Upload: 1226.68 KiB / gzip: 223.01 KiB`); after restoring `apps/web`,
+   `git status --short` showed only the intended doc/test changes, with no moved
+   directory or build artifact left behind (it was empty on the pre-change tree).
+
+2. `packages/core` has no app, database, network or DOM imports:
+
+   ```sh
+   rg -n "from '(node:|@recallradar/(db|ingest)|react|hono|drizzle|cloudflare)" packages/core/src
+   ```
+
+   Observed: no matches. The only external import is `zod` in `types.ts`; everything
+   else is relative.
+
+3. Full gate:
+
+   ```sh
+   pnpm lint && pnpm typecheck && pnpm test && pnpm build
+   ```
+
+   Observed: lint clean; typecheck passed for all 7 packages/apps; 139 tests passed
+   (core 45, db 9, web 30, ingest 30, api 25; ui has no tests); build passed, including
+   the Vite web bundle and the API wrangler dry-run.
+
 ## Related docs
 
 - `docs/data-sources.md` — source endpoints and adapter details.
