@@ -45,7 +45,7 @@ The commands below are the real interface of the repository, not aspirational.
 
 ## Quick start
 
-Requires Node >= 20 and pnpm (see `package.json` for the pinned version).
+Requires Node >= 22.12 and pnpm (see `package.json` for the pinned version).
 
 ```bash
 pnpm install

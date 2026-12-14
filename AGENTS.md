@@ -30,7 +30,7 @@ Reserved for later (do not create): `packages/ingest-eu`, `packages/ingest-au`,
 
 ## Exact commands
 
-Requires Node >= 20 and pnpm (see `package.json` for the pinned version).
+Requires Node >= 22.12 and pnpm (see `package.json` for the pinned version).
 
 | Task                       | Command                                                |
 | -------------------------- | ------------------------------------------------------ |
