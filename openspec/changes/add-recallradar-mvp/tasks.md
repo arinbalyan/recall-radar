@@ -40,8 +40,8 @@
 
 ## 5. Database, ingest pipeline and API (M3)
 
-- [ ] 5.1 Add Drizzle schema for `source_records`, `recalls`, `ingest_runs` and generate the first migration. Verify: `pnpm db:migrate:local` applies cleanly to a fresh local D1.
-- [ ] 5.2 Implement repositories: upsert source record by content hash, list affected dedupe keys, recompute canonical rows, list/get recalls, read health. Verify: integration tests with D1 cover insert, update, idempotent re-run and health.
+- [x] 5.1 Add Drizzle schema for `source_records`, `recalls`, `ingest_runs` and generate the first migration. Verify: `pnpm db:migrate:local` applies cleanly to a fresh local D1.
+- [x] 5.2 Implement repositories: upsert source record by content hash, list affected dedupe keys, recompute canonical rows, list/get recalls, read health. Verify: integration tests with D1 cover insert, update, idempotent re-run and health.
 - [ ] 5.3 Implement the ingest pipeline runner (per-source isolation, counters, errors, logging without payloads). Verify: double-run test shows zero new rows the second time and one failing adapter does not affect others.
 - [ ] 5.4 Wire the cron trigger (daily) and a manual trigger entrypoint. Verify: scheduled handler tested locally and documented.
 - [ ] 5.5 Implement `/v1/recalls` (cursor, filters) and `/v1/recalls/:id` with Zod validation and error handling. Verify: route tests for first page, cursor continuation, filters, 400 and 404.
