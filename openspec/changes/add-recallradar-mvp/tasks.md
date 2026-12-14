@@ -42,12 +42,12 @@
 
 - [x] 5.1 Add Drizzle schema for `source_records`, `recalls`, `ingest_runs` and generate the first migration. Verify: `pnpm db:migrate:local` applies cleanly to a fresh local D1.
 - [x] 5.2 Implement repositories: upsert source record by content hash, list affected dedupe keys, recompute canonical rows, list/get recalls, read health. Verify: integration tests with D1 cover insert, update, idempotent re-run and health.
-- [ ] 5.3 Implement the ingest pipeline runner (per-source isolation, counters, errors, logging without payloads). Verify: double-run test shows zero new rows the second time and one failing adapter does not affect others.
-- [ ] 5.4 Wire the cron trigger (daily) and a manual trigger entrypoint. Verify: scheduled handler tested locally and documented.
-- [ ] 5.5 Implement `/v1/recalls` (cursor, filters) and `/v1/recalls/:id` with Zod validation and error handling. Verify: route tests for first page, cursor continuation, filters, 400 and 404.
-- [ ] 5.6 Implement `/v1/index/manifest`, `/v1/index/shards/:id` and ETag/304. Verify: tests that shards reconstruct the manifest total without duplicate ids.
-- [ ] 5.7 Implement `/health` with per-source status and no secrets. Verify: test asserts all five sources and no key/stack fields.
-- [ ] 5.8 Document API routes and deploy configuration in `docs/architecture.md`. Verify: every route in the doc exists in tests.
+- [x] 5.3 Implement the ingest pipeline runner (per-source isolation, counters, errors, logging without payloads). Verify: double-run test shows zero new rows the second time and one failing adapter does not affect others.
+- [x] 5.4 Wire the cron trigger (daily) and a manual trigger entrypoint. Verify: scheduled handler tested locally and documented.
+- [x] 5.5 Implement `/v1/recalls` (cursor, filters) and `/v1/recalls/:id` with Zod validation and error handling. Verify: route tests for first page, cursor continuation, filters, 400 and 404.
+- [x] 5.6 Implement `/v1/index/manifest`, `/v1/index/shards/:id` and ETag/304. Verify: tests that shards reconstruct the manifest total without duplicate ids.
+- [x] 5.7 Implement `/health` with per-source status and no secrets. Verify: test asserts all five sources and no key/stack fields.
+- [x] 5.8 Document API routes and deploy configuration in `docs/architecture.md`. Verify: every route in the doc exists in tests.
 
 ## 6. Web app: inventory, matching UI, PWA (M4)
 
