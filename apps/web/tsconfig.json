@@ -1,0 +1,7 @@
+{
+  "extends": "@recallradar/config/tsconfig.browser.json",
+  "include": ["src"],
+  "compilerOptions": {
+    "types": ["vite/client"]
+  }
+}

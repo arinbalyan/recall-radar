@@ -1,0 +1,4 @@
+{
+  "extends": "@recallradar/config/tsconfig.browser.json",
+  "include": ["src", "test"]
+}

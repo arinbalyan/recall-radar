@@ -1,0 +1,43 @@
+{
+  "name": "recallradar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Know what you own, know what's been recalled. Privacy-first recall matching.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.28.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "dev": "pnpm --parallel --filter @recallradar/web --filter @recallradar/api dev",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm --filter @recallradar/web test:e2e",
+    "test:smoke": "pnpm --filter @recallradar/ingest test:smoke",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "db:generate": "pnpm --filter @recallradar/db db:generate",
+    "db:migrate:local": "pnpm --filter @recallradar/db db:migrate:local",
+    "db:migrate:remote": "pnpm --filter @recallradar/db db:migrate:remote",
+    "ingest": "pnpm --filter @recallradar/api ingest",
+    "deploy:api": "pnpm --filter @recallradar/api deploy",
+    "deploy:web": "pnpm --filter @recallradar/web deploy",
+    "openspec:validate": "openspec validate add-recallradar-mvp --strict"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@recallradar/config": "workspace:*",
+    "eslint": "^10.17.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-boundaries": "^7.4.5",
+    "globals": "^17.15.0",
+    "jsdom": "^31.2.0",
+    "prettier": "^3.10.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
