@@ -1,5 +1,8 @@
 # RecallRadar
 
+[![CI](https://github.com/arinbalyan/recall-radar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arinbalyan/recall-radar/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Know what you own, know what's been recalled.**
 
 RecallRadar is a privacy-first, open-source web app that keeps a local inventory of
@@ -36,6 +39,13 @@ pnpm typecheck
 - `docs/prior-art.md` — the landscape and what we do differently.
 - `docs/architecture.md`, `docs/data-sources.md`, `docs/matching.md`, `docs/privacy.md`.
 - `openspec/` — capability specs and the current change plan.
+
+## Development workflow
+
+`main` is the stable branch; `dev` is the integration branch. All work lands on `dev`
+through reviewed commits, CI must be green, and `dev` is merged into `main` only when the
+change has been properly tested. Feature branches branch off `dev` and target it with a
+pull request.
 
 ## License
 
