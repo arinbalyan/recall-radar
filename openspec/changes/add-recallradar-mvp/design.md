@@ -34,7 +34,7 @@ behavioral requirements. Constraints that shape this design:
 
 `packages/core` holds domain types, Zod schemas, normalization, matching, confidence and
 dedupe; `apps/web` and `apps/api` both depend on it through `index.ts`. Boundaries are
-enforced with eslint-plugin-boundaries. *Alternatives:* a single app with a `shared/`
+enforced with eslint-plugin-boundaries. _Alternatives:_ a single app with a `shared/`
 folder (rejected: no enforceable dependency direction, web could import server code), or
 Nx/Turborepo (rejected: extra tooling for no build-graph need at this size).
 
@@ -50,7 +50,7 @@ D1 stores:
 
 Ingest writes source records, then recomputes only the canonical rows affected by that
 batch from all source records sharing the dedupe key. Nothing is ever thrown away, and the
-projection is a pure function of the source layer. *Alternatives:* canonical-only storage
+projection is a pure function of the source layer. _Alternatives:_ canonical-only storage
 (rejected: loses audit trail and makes dedupe irreversible), or full rebuild every run
 (rejected: memory and D1 write cost on the free tier).
 
@@ -59,7 +59,7 @@ projection is a pure function of the source layer. *Alternatives:* canonical-onl
 Normalized identity is `brand | model | product tokens | ISO-week(announcedAt)`. Records
 with the same key are merged: identifier union, official-URL set, maximum severity,
 deterministic field selection (severity desc, then source order, then lexicographic).
-Canonical id is `sha256(dedupeKey)` truncated. *Alternatives:* union-find clustering with
+Canonical id is `sha256(dedupeKey)` truncated. _Alternatives:_ union-find clustering with
 date windows (rejected for MVP: non-incremental and unstable ids), or exact recall-number
 matching (rejected: numbers are source-specific and never collide across agencies).
 
@@ -68,7 +68,7 @@ matching (rejected: numbers are source-specific and never collide across agencie
 `buildMatchIndex(recalls)` creates maps for GTIN-14, NDC-11, VIN, normalized brand and
 model tokens. `matchItem(item, index)` then evaluates only candidates sharing an
 identifier, brand or token, producing tiered matches with `reasons[]`. The engine is pure
-and total: same inputs, same ordered output. *Alternatives:* brute-force comparison
+and total: same inputs, same ordered output. _Alternatives:_ brute-force comparison
 (rejected: 1k items × 50k recalls in a browser), or server-side matching (rejected:
 violates privacy).
 
@@ -84,21 +84,21 @@ Every rule has positive and negative tests, including the "no Tier-2 auto-alert"
 
 `GET /v1/index/manifest` returns `{ version, generatedAt, total, shards[] }` with ETag;
 `GET /v1/index/shards/:id` returns a JSON array of compact recalls. The web app stores
-shards in IndexedDB and only re-downloads when the version changes. *Alternatives:* one
+shards in IndexedDB and only re-downloads when the version changes. _Alternatives:_ one
 giant JSON (rejected: poor caching and memory), or service-worker caching only (rejected:
 the index must be queryable offline and update independently of the app shell).
 
 ### D7. Cursor pagination over a stable sort
 
 Listing is ordered by `(announced_at DESC, id ASC)`; the cursor is the base64url of that
-pair. D1 prepared statements via Drizzle make pages cheap. *Alternatives:* offset
+pair. D1 prepared statements via Drizzle make pages cheap. _Alternatives:_ offset
 pagination (rejected: duplicates/gaps when ingest inserts rows).
 
 ### D8. Ingest as an isolated pipeline with injected fetch
 
 `SourceAdapter.fetch(ctx)` receives `fetch`, User-Agent, timeout and logger, so adapters
 are testable with fixtures. The pipeline runs adapters independently, records each run,
-skips unchanged records by content hash, and recomputes affected canonical keys. *Why:*
+skips unchanged records by content hash, and recomputes affected canonical keys. _Why:_
 a source outage or schema drift must never damage other sources.
 
 ### D9. Web: React + Vite + Dexie + PWA, no server state

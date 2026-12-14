@@ -1,0 +1,14 @@
+{
+  "name": "@recallradar/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./eslint": "./eslint.config.js",
+    "./prettier": "./prettier.config.js",
+    "./vitest": "./vitest.config.js",
+    "./tsconfig.package.json": "./tsconfig.package.json",
+    "./tsconfig.browser.json": "./tsconfig.browser.json",
+    "./tsconfig.worker.json": "./tsconfig.worker.json"
+  }
+}

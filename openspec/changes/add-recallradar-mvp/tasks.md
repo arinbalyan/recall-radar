@@ -9,13 +9,13 @@
 
 ## 2. Monorepo scaffold and CI (M1)
 
-- [ ] 2.1 Create root `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `.gitignore`, `.editorconfig`, MIT `LICENSE` and README skeleton. Verify: `pnpm install` succeeds from a clean checkout.
-- [ ] 2.2 Add `packages/config` with shared TypeScript, ESLint (flat config + eslint-plugin-boundaries), Prettier and Vitest presets. Verify: `pnpm lint` runs on the empty workspace without errors.
-- [ ] 2.3 Scaffold `packages/core`, `packages/ingest`, `packages/db`, `packages/ui`, `apps/api`, `apps/web`, each with `package.json`, `tsconfig.json`, `src/index.ts` and a minimal build. Verify: `pnpm build` and `pnpm typecheck` pass.
-- [ ] 2.4 Add a minimal Hono worker (`/health` → ok) and a minimal React app shell. Verify: `pnpm --filter @recallradar/api build` and `pnpm --filter @recallradar/web build` succeed.
-- [ ] 2.5 Add `.github/workflows/ci.yml` running install, lint, typecheck, test and build offline. Verify: the same command sequence passes locally in one shell.
-- [ ] 2.6 Add dependency-boundary rules matching `AGENTS.md` plus a deliberate violation test that must fail lint. Verify: violating import fails, compliant import passes.
-- [ ] 2.7 Write `docs/architecture.md` skeleton and README quick start. Verify: documented commands run as written.
+- [x] 2.1 Create root `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `.gitignore`, `.editorconfig`, MIT `LICENSE` and README skeleton. Verify: `pnpm install` succeeds from a clean checkout.
+- [x] 2.2 Add `packages/config` with shared TypeScript, ESLint (flat config + eslint-plugin-boundaries), Prettier and Vitest presets. Verify: `pnpm lint` runs on the empty workspace without errors.
+- [x] 2.3 Scaffold `packages/core`, `packages/ingest`, `packages/db`, `packages/ui`, `apps/api`, `apps/web`, each with `package.json`, `tsconfig.json`, `src/index.ts` and a minimal build. Verify: `pnpm build` and `pnpm typecheck` pass.
+- [x] 2.4 Add a minimal Hono worker (`/health` → ok) and a minimal React app shell. Verify: `pnpm --filter @recallradar/api build` and `pnpm --filter @recallradar/web build` succeed.
+- [x] 2.5 Add `.github/workflows/ci.yml` running install, lint, typecheck, test and build offline. Verify: the same command sequence passes locally in one shell.
+- [x] 2.6 Add dependency-boundary rules matching `AGENTS.md` plus a deliberate violation test that must fail lint. Verify: violating import fails, compliant import passes.
+- [x] 2.7 Write `docs/architecture.md` skeleton and README quick start. Verify: documented commands run as written.
 
 ## 3. Core domain, normalization and matching (M2)
 
