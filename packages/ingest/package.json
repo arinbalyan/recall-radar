@@ -12,11 +12,13 @@
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "smoke": "vitest run --config vitest.smoke.config.ts",
     "test:smoke": "vitest run --config vitest.smoke.config.ts"
   },
   "dependencies": {
     "@recallradar/core": "workspace:*",
-    "@recallradar/db": "workspace:*"
+    "@recallradar/db": "workspace:*",
+    "fast-xml-parser": "^5.12.1"
   },
   "devDependencies": {
     "@recallradar/config": "workspace:*"
