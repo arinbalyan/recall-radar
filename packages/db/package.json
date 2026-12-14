@@ -13,8 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply recallradar --local",
-    "db:migrate:remote": "wrangler d1 migrations apply recallradar --remote"
+    "db:migrate:local": "pnpm -C ../../apps/api exec wrangler d1 migrations apply recallradar --local --config ../../packages/db/wrangler.toml",
+    "db:migrate:remote": "pnpm -C ../../apps/api exec wrangler d1 migrations apply recallradar --remote --config ../../packages/db/wrangler.toml"
   },
   "dependencies": {
     "@recallradar/core": "workspace:*",
@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@recallradar/config": "workspace:*",
-    "drizzle-kit": "^0.31"
+    "drizzle-kit": "^0.31",
+    "miniflare": "^5.20261208.1"
   }
 }
