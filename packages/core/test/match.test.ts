@@ -80,6 +80,24 @@ describe('tier 0 - exact identifier', () => {
     expectMatchInvariants(matches[0]!);
   });
 
+  it('does not demote an exact VIN match because of the purchase date', () => {
+    const target = recall({
+      id: 'r-vin-date',
+      category: 'vehicle',
+      recalledAt: '2024-06-01',
+      identifiers: [{ kind: 'vin', value: '1HGCM82633A004352', source: 'structured' }],
+    });
+    const owned = item({
+      id: 'i-vin-date',
+      category: 'vehicle',
+      purchaseDate: '2024-07-01',
+      identifiers: [{ kind: 'vin', value: '1HGCM82633A004352', source: 'structured' }],
+    });
+    const matches = matchItem(owned, buildMatchIndex([target]));
+    expect(matches[0]?.tier).toBe(0);
+    expect(matches[0]?.autoAlert).toBe(true);
+  });
+
   it('matches a UPC against its GTIN-14 form and auto-alerts', () => {
     const target = recall({
       id: 'r-gtin',
@@ -195,7 +213,7 @@ describe('tier 2 - possible match', () => {
     expectMatchInvariants(matches[0]!);
   });
 
-  it('demotes to tier 3 when the item was purchased after the announcement', () => {
+  it('keeps tier 1 when the item was purchased after the announcement', () => {
     const target = recall({
       id: 'r-past',
       brand: 'Acme',
@@ -210,6 +228,30 @@ describe('tier 2 - possible match', () => {
       category: 'child-product',
       purchaseDate: '2024-07-01',
     });
+
+    const matches = matchItem(owned, buildMatchIndex([target]));
+    expect(matches[0]?.tier).toBe(1);
+    expect(matches[0]?.autoAlert).toBe(true);
+    expect(matches[0]?.reasons.some((reason) => reason.startsWith('purchased after recall'))).toBe(
+      true,
+    );
+  });
+
+  it('demotes a tier 2 match to search-only when purchased after the announcement', () => {
+    const target = recall({
+      id: 'r-past-token',
+      brand: 'Acme',
+      model: 'YZ-450',
+      category: 'consumer-product',
+      recalledAt: '2024-06-01',
+    });
+    const owned = item({
+      id: 'i-past-token',
+      brand: 'Acme',
+      model: 'YZ-400',
+      category: 'consumer-product',
+      purchaseDate: '2024-07-01',
+    });
     const index = buildMatchIndex([target]);
 
     expect(matchItem(owned, index)).toEqual([]);
@@ -217,7 +259,9 @@ describe('tier 2 - possible match', () => {
     const weak = matchItem(owned, index, { includeWeak: true });
     expect(weak[0]?.tier).toBe(3);
     expect(weak[0]?.autoAlert).toBe(false);
-    expect(weak[0]?.reasons.some((reason) => reason.startsWith('purchased after recall'))).toBe(true);
+    expect(weak[0]?.reasons).toEqual(
+      expect.arrayContaining(['demoted: purchase date']),
+    );
   });
 });
 
@@ -403,7 +447,7 @@ describe('indexed matching equals a naive scan', () => {
       owned.purchaseDate === '' ||
       owned.purchaseDate <= target.recalledAt;
 
-    if (brandMatches && modelMatches && category !== 'conflict' && dateCompatible) return 1;
+    if (brandMatches && modelMatches && category !== 'conflict') return 1;
 
     const recallTokens = new Set(tokenize(target.model ?? ''));
     const tokenOverlap = tokenize(owned.model ?? '').some((token) => recallTokens.has(token));

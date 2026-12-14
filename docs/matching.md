@@ -92,9 +92,12 @@ can match on description alone.
   a brand+model or brand+token match is moved to Tier 3 with
   `demoted: category conflict`. It disappears from the automatic list unless weak
   matches were requested.
-- **Purchase date after the recall announcement**: Tier 0/1/2 is moved to Tier 3 with
-  `demoted: purchase date` (and the dates in the reason). It disappears from the
-  automatic list unless weak matches were requested.
+- **Purchase date after the recall announcement**: a Tier 2 match is moved to Tier 3
+  with `demoted: purchase date` (and the dates in the reason). It disappears from the
+  automatic list unless weak matches were requested. Tier 0 and Tier 1 are **not**
+  demoted by purchase date: an exact identifier or exact brand+model is strong evidence,
+  and old stock bought after the announcement can still be affected. The date is still
+  reported in `reasons[]`.
 - `other` is treated as unclassified, like a missing category, so it never creates a
   conflict on its own. Categories on both sides must be known and different to conflict.
 

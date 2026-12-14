@@ -320,7 +320,10 @@ function evaluateRecall(
       reasons.push('recall date after purchase');
     } else {
       reasons.push(`purchased after recall announcement (${purchaseDate} > ${recall.recalledAt})`);
-      if (tier !== 3) {
+      // Purchase date is a Tier-2 criterion only. Exact identifiers and exact
+      // brand+model matches are not weakened by it: old stock bought after the
+      // announcement can still be affected (see docs/matching.md).
+      if (tier === 2) {
         reasons.push('demoted: purchase date');
         tier = 3;
       }

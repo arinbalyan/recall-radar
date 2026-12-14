@@ -19,13 +19,13 @@
 
 ## 3. Core domain, normalization and matching (M2)
 
-- [ ] 3.1 Define `SourceId`, `Severity`, `ProductCategory`, `Identifier`, `Recall`, `InventoryItem`, `Match` and their Zod schemas in `packages/core`. Verify: unit tests parse valid and reject invalid samples.
-- [ ] 3.2 Implement identifier normalization (GTIN-14 from UPC/EAN, NDC-11, VIN, brand/model folding). Verify: tests cover UPC/EAN/GTIN convergence, NDC 10↔11 digit, VIN case/whitespace.
-- [ ] 3.3 Implement text tokenization and similarity helpers used by Tier 2/3. Verify: tests cover punctuation, stopwords and short tokens.
-- [ ] 3.4 Implement `buildMatchIndex` and `matchItem` with Tier 0–3, category compatibility and date rules, producing `reasons[]`. Verify: tests for VIN exact, UPC exact, brand+model exact, category conflict demotion, date incompatibility, weak Tier 2.
-- [ ] 3.5 Implement ranking and `shouldAlert`. Verify: property test that no Tier 2/3 match ever alerts, and stable ordering across repeated runs.
-- [ ] 3.6 Implement dedupe key and canonical merge (identifier union, best severity, official URL set, deterministic field choice). Verify: tests for merging two sources and keeping distinct recalls separate.
-- [ ] 3.7 Write `docs/matching.md` with tiers, rules and known limits. Verify: every rule in the doc has a corresponding test name.
+- [x] 3.1 Define `SourceId`, `Severity`, `ProductCategory`, `Identifier`, `Recall`, `InventoryItem`, `Match` and their Zod schemas in `packages/core`. Verify: unit tests parse valid and reject invalid samples.
+- [x] 3.2 Implement identifier normalization (GTIN-14 from UPC/EAN, NDC-11, VIN, brand/model folding). Verify: tests cover UPC/EAN/GTIN convergence, NDC 10↔11 digit, VIN case/whitespace.
+- [x] 3.3 Implement text tokenization and similarity helpers used by Tier 2/3. Verify: tests cover punctuation, stopwords and short tokens.
+- [x] 3.4 Implement `buildMatchIndex` and `matchItem` with Tier 0–3, category compatibility and date rules, producing `reasons[]`. Verify: tests for VIN exact, UPC exact, brand+model exact, category conflict demotion, date incompatibility, weak Tier 2.
+- [x] 3.5 Implement ranking and `shouldAlert`. Verify: property test that no Tier 2/3 match ever alerts, and stable ordering across repeated runs.
+- [x] 3.6 Implement dedupe key and canonical merge (identifier union, best severity, official URL set, deterministic field choice). Verify: tests for merging two sources and keeping distinct recalls separate.
+- [x] 3.7 Write `docs/matching.md` with tiers, rules and known limits. Verify: every rule in the doc has a corresponding test name.
 
 ## 4. Fixtures and source adapters (M2–M3)
 
