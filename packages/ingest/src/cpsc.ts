@@ -10,7 +10,7 @@ import {
   toCalendarDate,
   truncate,
 } from './support';
-import type { FetchContext, IngestResult, SourceAdapter } from './types';
+import type { FetchContext, IngestRecord, IngestResult, SourceAdapter } from './types';
 
 /** Public CPSC recall feed. The JSON variant returns a bare array. */
 export const CPSC_ENDPOINT = 'https://www.saferproducts.gov/RestWebServices/Recall?format=json';
@@ -105,7 +105,7 @@ export const cpscAdapter: SourceAdapter = {
         return createResult(SOURCE, fetchedAt, [], ['cpsc: unexpected payload, expected an array']);
       }
 
-      const drafts: RecallDraft[] = [];
+      const records: IngestRecord[] = [];
       const errors: string[] = [];
       payload.forEach((entry, index) => {
         if (!isRecord(entry)) {
@@ -113,10 +113,10 @@ export const cpscAdapter: SourceAdapter = {
           return;
         }
         const draft = normalizeCpscRecord(entry);
-        if (draft) drafts.push(draft);
+        if (draft) records.push({ raw: entry, draft });
         else errors.push(`cpsc: record ${index + 1} skipped: missing id, title or recall date`);
       });
-      return createResult(SOURCE, fetchedAt, drafts, errors);
+      return createResult(SOURCE, fetchedAt, records, errors);
     } catch (error) {
       const detail = error instanceof Error ? error.message : 'unknown error';
       return createResult(SOURCE, fetchedAt, [], [`cpsc: fetch failed: ${detail}`]);

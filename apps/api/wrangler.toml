@@ -4,3 +4,15 @@ compatibility_date = "2026-12-01"
 
 [observability]
 enabled = true
+
+# The real database_id is set at deploy (wrangler d1 create recallradar).
+# The zero UUID is a placeholder so local dev and `wrangler deploy --dry-run`
+# work without a Cloudflare account.
+[[d1_databases]]
+binding = "DB"
+database_name = "recallradar"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Daily ingest at 06:00 UTC.
+[triggers]
+crons = ["0 6 * * *"]

@@ -192,6 +192,29 @@ incident announced in different weeks (a false split, which is safer than a fals
 - **No safety judgement.** Every match cites the official notice with hazard, severity
   and remedy as published. RecallRadar never declares an item safe.
 
+## Worked examples
+
+[`examples/`](../examples) holds a self-contained demo set: eight inventory items,
+ten official notices, and the expected result of matching them.
+[`examples/expected-matches.json`](../examples/expected-matches.json) is the source of
+truth for the golden test in `packages/core/test/examples.test.ts`; change it together
+with the JSON inputs, never independently.
+
+One item per tier:
+
+- **Tier 0** - `inv-gtin-grinder` carries UPC `012345678905`; the notice publishes the
+  GTIN-14 form `00012345678905`, so normalization makes them equal and the match alerts.
+- **Tier 1** - `inv-brand-model-category-stroller` is a `Pip & Puff` `Cloud S3` stroller;
+  the notice's `Pip & Puff, LLC` / `cloud s3` normalize to the same brand and model and
+  the category agrees, so it alerts.
+- **Tier 2** - `inv-possible-camera` is a `Solis Optics` `AC-500`; the `AC-550` notice
+  shares the `ac` model token, agrees on category and was announced after the purchase
+  date, so it is a "possible match, confirm" and never alerts.
+- **Tier 3** - `inv-weak-kettle` shares description words with a `Calder Kitchen` kettle
+  notice but no brand or model, so it appears only in an explicit search. The stroller's
+  `Cloud S3` candy notice (category conflict) and the camera's `AC-560` notice (bought
+  after the announcement) are also search-only after demotion.
+
 ## Tests
 
 Behavior is pinned by `packages/core/test/normalize.test.ts`,

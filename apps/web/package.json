@@ -15,16 +15,27 @@
   "dependencies": {
     "@recallradar/core": "workspace:*",
     "@recallradar/ui": "workspace:*",
+    "@zxing/browser": "^0.2.1",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
     "react": "^19",
     "react-dom": "^19"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@recallradar/config": "workspace:*",
     "@tailwindcss/vite": "^4",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^5",
+    "fake-indexeddb": "^6.2.9",
     "tailwindcss": "^4",
-    "vite": "^7"
+    "vite": "^7",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-precaching": "^7.4.1",
+    "workbox-window": "^7.4.1"
   }
 }

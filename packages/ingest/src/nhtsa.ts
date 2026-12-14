@@ -8,7 +8,7 @@ import {
   truncate,
   vinIdentifiers,
 } from './support';
-import type { FetchContext, IngestResult, SourceAdapter } from './types';
+import type { FetchContext, IngestRecord, IngestResult, SourceAdapter } from './types';
 
 const SOURCE: SourceId = 'nhtsa';
 
@@ -164,7 +164,7 @@ export function createNhtsaAdapter(query: NhtsaQuery = DEFAULT_NHTSA_QUERY): Sou
             ['nhtsa: unexpected payload, expected results[]'],
           );
         }
-        const drafts: RecallDraft[] = [];
+        const records: IngestRecord[] = [];
         const errors: string[] = [];
         payload.results.forEach((entry, index) => {
           if (!isRecord(entry)) {
@@ -172,10 +172,10 @@ export function createNhtsaAdapter(query: NhtsaQuery = DEFAULT_NHTSA_QUERY): Sou
             return;
           }
           const draft = normalizeNhtsaRecord(entry as NhtsaRecallRecord);
-          if (draft) drafts.push(draft);
+          if (draft) records.push({ raw: entry, draft });
           else errors.push(`nhtsa: record ${index + 1} skipped: missing campaign number or date`);
         });
-        return createResult(SOURCE, fetchedAt, drafts, errors);
+        return createResult(SOURCE, fetchedAt, records, errors);
       } catch (error) {
         const detail = error instanceof Error ? error.message : 'unknown error';
         return createResult(SOURCE, fetchedAt, [], [`nhtsa: fetch failed: ${detail}`]);

@@ -7,7 +7,7 @@
   "type": "module",
   "packageManager": "pnpm@12.28.0",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "scripts": {
     "build": "pnpm -r --if-present build",
@@ -25,7 +25,7 @@
     "ingest": "pnpm --filter @recallradar/api ingest",
     "deploy:api": "pnpm --filter @recallradar/api deploy",
     "deploy:web": "pnpm --filter @recallradar/web deploy",
-    "openspec:validate": "openspec validate add-recallradar-mvp --strict"
+    "openspec:validate": "openspec validate --specs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

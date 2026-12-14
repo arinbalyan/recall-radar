@@ -11,7 +11,7 @@ import {
   truncate,
   xmlText,
 } from './support';
-import type { FetchContext, IngestResult, SourceAdapter } from './types';
+import type { FetchContext, IngestRecord, IngestResult, SourceAdapter } from './types';
 
 const SOURCE: SourceId = 'uk-opss';
 
@@ -88,7 +88,7 @@ export const ukOpssAdapter: SourceAdapter = {
         return createResult(SOURCE, fetchedAt, [], ['uk-opss: no entries in feed']);
       }
 
-      const drafts: RecallDraft[] = [];
+      const records: IngestRecord[] = [];
       const errors: string[] = [];
       entries.forEach((entry, index) => {
         if (!isRecord(entry)) {
@@ -96,10 +96,10 @@ export const ukOpssAdapter: SourceAdapter = {
           return;
         }
         const draft = normalizeUkOpssEntry(entry);
-        if (draft) drafts.push(draft);
+        if (draft) records.push({ raw: entry, draft });
         else errors.push(`uk-opss: entry ${index + 1} skipped: missing id, title or date`);
       });
-      return createResult(SOURCE, fetchedAt, drafts, errors);
+      return createResult(SOURCE, fetchedAt, records, errors);
     } catch (error) {
       const detail = error instanceof Error ? error.message : 'unknown error';
       return createResult(SOURCE, fetchedAt, [], [`uk-opss: fetch failed: ${detail}`]);

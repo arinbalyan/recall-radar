@@ -1,0 +1,11 @@
+# Local D1 for `pnpm db:migrate:local`. The database_id is a placeholder: replace
+# it with the real D1 database id (from `wrangler d1 create recallradar`) before
+# deploying. Local migrations work offline and ignore the id.
+name = "recallradar-db"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "recallradar"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
