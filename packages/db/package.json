@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@recallradar/core": "workspace:*",
-    "drizzle-orm": "^0.44"
+    "drizzle-orm": "^0.45"
   },
   "devDependencies": {
     "@recallradar/config": "workspace:*",
