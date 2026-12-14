@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { InventoryPage } from './features/inventory/InventoryPage';
+import { MatchesPage } from './features/matches/MatchesPage';
+import { SettingsPage } from './features/settings/SettingsPage';
 
 type Tab = 'inventory' | 'matches' | 'settings';
 
@@ -8,15 +10,6 @@ const TABS: readonly { id: Tab; label: string }[] = [
   { id: 'matches', label: 'Matches' },
   { id: 'settings', label: 'Settings' },
 ];
-
-function Placeholder({ title, body }: { title: string; body: string }) {
-  return (
-    <section className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
-      <h2 className="text-lg font-medium text-slate-900">{title}</h2>
-      <p className="mx-auto mt-1 max-w-sm text-sm text-slate-600">{body}</p>
-    </section>
-  );
-}
 
 export function App() {
   const [tab, setTab] = useState<Tab>('inventory');
@@ -54,17 +47,9 @@ export function App() {
       <main className="flex-1 px-4 py-4 sm:px-6">
         {tab === 'inventory' ? <InventoryPage /> : null}
         {tab === 'matches' ? (
-          <Placeholder
-            title="Matches"
-            body="Once you add items and sync the recall index, matches with official notices appear here."
-          />
+          <MatchesPage onGoToInventory={() => setTab('inventory')} />
         ) : null}
-        {tab === 'settings' ? (
-          <Placeholder
-            title="Settings"
-            body="API URL, index controls and data management will live here."
-          />
-        ) : null}
+        {tab === 'settings' ? <SettingsPage /> : null}
       </main>
     </div>
   );

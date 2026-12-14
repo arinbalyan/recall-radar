@@ -1,0 +1,5 @@
+# Cloudflare Pages configuration for the RecallRadar web app.
+# Deploy with `pnpm --filter @recallradar/web deploy` (wrangler pages deploy dist).
+name = "recallradar-web"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

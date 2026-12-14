@@ -3,11 +3,15 @@ import { useState, type ChangeEvent } from 'react';
 import {
   deleteInventoryItem,
   getIndexMeta,
-  getSetting,
   listInventory,
   putInventoryItem,
 } from '../../db/db';
-import { formatAge, syncRecallIndex } from '../../lib/index-sync';
+import {
+  formatAge,
+  resolveApiBaseUrl,
+  syncMessageFor,
+  syncRecallIndex,
+} from '../../lib/index-sync';
 import { AddItemDialog } from './AddItemDialog';
 import {
   downloadJson,
@@ -15,19 +19,6 @@ import {
   inventoryToJson,
   readFileText,
 } from './inventory-transfer';
-
-function syncMessageFor(result: Awaited<ReturnType<typeof syncRecallIndex>>): string {
-  switch (result.status) {
-    case 'not-configured':
-      return 'Set an API URL in Settings first.';
-    case 'offline':
-      return 'Offline: keeping the cached index.';
-    case 'current':
-      return 'Index is already current.';
-    case 'updated':
-      return `Index updated (${result.total} recalls).`;
-  }
-}
 
 /**
  * The inventory screen: a local list, add/delete, JSON export/import and the
@@ -74,10 +65,7 @@ export function InventoryPage() {
     setSyncing(true);
     setSyncMessage(null);
     try {
-      const stored = await getSetting('apiBaseUrl');
-      const fromEnv = import.meta.env['VITE_API_BASE_URL'];
-      const apiBaseUrl = stored ?? (typeof fromEnv === 'string' ? fromEnv : undefined);
-      setSyncMessage(syncMessageFor(await syncRecallIndex({ apiBaseUrl })));
+      setSyncMessage(syncMessageFor(await syncRecallIndex({ apiBaseUrl: await resolveApiBaseUrl() })));
     } finally {
       setSyncing(false);
     }
