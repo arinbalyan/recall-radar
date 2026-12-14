@@ -53,11 +53,11 @@
 
 - [ ] 6.1 Define Dexie tables (`items`, `indexShards`, `indexMeta`, `settings`) and repositories. Verify: tests with fake-indexeddb for CRUD, persistence and export/import round trip.
 - [ ] 6.2 Implement the API client and index sync (manifest, version check, shard download). Verify: mocked-fetch tests for first sync, up-to-date skip and error with previous index retained.
-- [ ] 6.3 Build inventory list, edit and delete with the manual add form. Verify: component tests and Playwright add-then-reload persistence.
+- [x] 6.3 Build inventory list, edit and delete with the manual add form. Verify: component tests and Playwright add-then-reload persistence.
 - [ ] 6.4 Build barcode scanning (BarcodeDetector + JS fallback) and VIN entry with the explicit NHTSA disclosure. Verify: tests for both decode paths, denied camera and no request when decoding is declined.
 - [ ] 6.5 Build the match list: tier labels, severity, hazard, remedy, reasons, official links, "Possible match, confirm" without alert styling. Verify: component tests per tier and a link assertion.
 - [ ] 6.6 Add PWA manifest, icons and injectManifest service worker. Verify: Playwright offline reload shows inventory and last index.
-- [ ] 6.7 Add the privacy acceptance test: adding an item issues no inventory-bearing network request. Verify: Playwright intercepts all requests and asserts none contain inventory fields.
+- [x] 6.7 Add the privacy acceptance test: adding an item issues no inventory-bearing network request. Verify: Playwright intercepts all requests and asserts none contain inventory fields.
 - [ ] 6.8 Write `docs/privacy.md` with the data-flow table and the third-party disclosure rules. Verify: doc matches the network test behavior.
 
 ## 7. Dedupe tuning, integration and release (M5)
