@@ -94,6 +94,38 @@ describe('InventoryPage', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  it('reports a denied camera without fetching anything', async () => {
+    const fetchSpy = vi.fn();
+    vi.stubGlobal('fetch', fetchSpy);
+    vi.stubGlobal(
+      'BarcodeDetector',
+      class {
+        detect(): Promise<{ rawValue: string }[]> {
+          return Promise.resolve([]);
+        }
+      },
+    );
+    const getUserMedia = vi
+      .fn()
+      .mockRejectedValue(new DOMException('Permission denied', 'NotAllowedError'));
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia },
+    });
+    const user = userEvent.setup();
+
+    render(<InventoryPage />);
+    await user.click(await screen.findByRole('button', { name: 'Add item' }));
+    await user.click(screen.getByRole('button', { name: 'Scan with camera' }));
+
+    expect(await screen.findByText('Permission denied')).toBeInTheDocument();
+    expect(getUserMedia).toHaveBeenCalled();
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    delete (navigator as { mediaDevices?: unknown }).mediaDevices;
+    vi.unstubAllGlobals();
+  });
+
   it('deletes an item after confirmation', async () => {
     await putInventoryItem(ITEM);
     const user = userEvent.setup();
