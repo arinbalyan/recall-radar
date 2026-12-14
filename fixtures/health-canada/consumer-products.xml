@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="http://rsams-drupal-nginx/en">
+  <channel>
+    <title>Health and safety recalls and alerts</title>
+    <link>http://rsams-drupal-nginx/en</link>
+    <description>Consumer product</description>
+    <language>en</language>
+    
+    <item>
+  <title>​​Select Power Steel, Steel Pro, Coleman Power Steel, Bestway, and APX 365 Above-Ground Pools (48-Inches or 52-Inches)​ recalled due to drowning hazard </title>
+  <link>http://rsams-drupal-nginx/en/alert-recall/select-power-steel-steel-pro-coleman-power-steel-bestway-and-apx-365-above-ground</link>
+  <description>The compression strap that runs on the inside of the vertical support legs may create a foothold in some circumstances, including if set up on inclined or uneven ground or at inadequate water levels, and may allow a child access to the pool, posing a drowning hazard.
+As of December 4, 2026, the company has received no reports of incident or injury in Canada. In the United States, the company has received 1 incident report of a non-fatal drowning, where a 2-year-old child suffered serious injuries from stepping onto the foothold created by the compression strap, allowing the child to climb into the pool. The incident pool was installed on a slope of up to 4 degrees and at a lower than recommended water level.
+</description>
+  <pubDate>2026-12-10T12:00:00</pubDate>
+    <dc:creator>Consumer product safety</dc:creator>
+    <guid isPermaLink="false">83079</guid>
+    </item><item>
+  <title>Mannol Montage Cleaner products 9670 and 9672 recalled due to improper labelling</title>
+  <link>http://rsams-drupal-nginx/en/alert-recall/mannol-montage-cleaner-products-9670-and-9672-recalled-due-improper-labelling</link>
+  <description>These products are not intended for sale to consumers in Canada.
+If used by consumers, the products do not meet the labelling requirements of the Consumer Chemicals and Containers Regulations, 2001&amp;nbsp;under the Canada Consumer Product Safety Act.
+The lack of appropriate labelling&amp;nbsp;information&amp;nbsp;could result in unintentional exposure to the products and lead to serious illness or injury&amp;nbsp;including death.
+To date, no incidents or injuries related to this product have been reported to Health Canada.
+</description>
+  <pubDate>2026-12-10T12:00:00</pubDate>
+    <dc:creator>Consumer product safety</dc:creator>
+    <guid isPermaLink="false">83070</guid>
+    </item><item>
+  <title>Spindrift 5 AL Full Suspension Mountain Bicycle recalled due to fall hazard</title>
+  <link>http://rsams-drupal-nginx/en/alert-recall/spindrift-5-al-full-suspension-mountain-bicycle-recalled-due-fall-hazard</link>
+  <description>The bicycle frame can develop a hairline fracture near a weld, which can cause the head tube to separate, posing a risk of falling.
+As of November 17, 2026, the company has received no reports of incident or injury in Canada.
+</description>
+  <pubDate>2026-12-10T12:00:00</pubDate>
+    <dc:creator>Consumer product safety</dc:creator>
+    <guid isPermaLink="false">83068</guid>
+    </item></channel>
+</rss>

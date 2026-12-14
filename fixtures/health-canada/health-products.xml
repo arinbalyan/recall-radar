@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://recalls-rappels.canada.ca/en">
+  <channel>
+    <title>Health and safety recalls and alerts</title>
+    <link>https://recalls-rappels.canada.ca/en</link>
+    <description>Health product</description>
+    <language>en</language>
+    
+    <item>
+  <title>Reusable Electrosurgical Snares; Snare Wires</title>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/reusable-electrosurgical-snares-snare-wires</link>
+  <description>Olympus has identified an upward trend in complaints associated with misalignment and deformation of the coil within the snare tube of reusable electrosurgical snares. Olympus requests customers to immediately cease use of the affected product and return to Olympus following the instructions provided in the recall letter.&amp;nbsp;
+</description>
+  <pubDate>2026-12-11T12:00:00</pubDate>
+    <dc:creator>Medical devices</dc:creator>
+    <guid isPermaLink="false">83094</guid>
+    </item><item>
+  <title>CT Scanner Aquilion Serve and Aquilion Serve SP</title>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/ct-scanner-aquilion-serve-and-aquilion-serve-sp</link>
+  <description>It has been found that when W-volume scanning is performed, CT number shift may occur in some acquired images.
+</description>
+  <pubDate>2026-12-10T12:00:00</pubDate>
+    <dc:creator>Medical devices</dc:creator>
+    <guid isPermaLink="false">83093</guid>
+    </item><item>
+  <title>EVIS EXERA III Duodenovideoscope</title>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/evis-exera-iii-duodenovideoscope-2</link>
+  <description>Olympus has updated the instructions for manual cleaning of the affected duodenovideoscope models to further improve cleaning effectiveness and reduce the potential for residual contamination on reprocessed devices. Completed self-training and transition to the new single-use brush products as part of the updated reprocessing instructions.
+</description>
+  <pubDate>2026-12-10T12:00:00</pubDate>
+    <dc:creator>Medical devices</dc:creator>
+    <guid isPermaLink="false">83092</guid>
+    </item></channel>
+</rss>
