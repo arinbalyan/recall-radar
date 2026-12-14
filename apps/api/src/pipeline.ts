@@ -67,15 +67,16 @@ export async function runIngest({ adapters, ctx, store }: RunIngestInput): Promi
       const result = await adapter.fetchDrafts(ctx);
       messages.push(...result.errors);
 
-      for (const draft of result.drafts) {
+      for (const record of result.records) {
         const write = await store.upsertSourceRecord({
-          source: draft.source,
-          sourceId: draft.sourceId,
-          // The adapter contract exposes normalized drafts (IngestResult); the
-          // draft is the auditable payload the pipeline receives.
-          raw: draft,
-          normalized: draft,
-          dedupeKey: dedupeKey(draft),
+          source: record.draft.source,
+          sourceId: record.draft.sourceId,
+          // Keep both representations: the upstream payload for audit and the
+          // normalized draft for matching. The content hash covers `raw`, so a
+          // changed payload updates the row even if the draft is identical.
+          raw: record.raw,
+          normalized: record.draft,
+          dedupeKey: dedupeKey(record.draft),
           fetchedAt: result.fetchedAt,
         });
         drafts += 1;

@@ -14,9 +14,9 @@ describe('cpsc adapter', () => {
     const result = await cpscAdapter.fetchDrafts(context(fetchImpl));
 
     expect(result.source).toBe('cpsc');
-    expect(result.drafts).toHaveLength(cpscRecalls.length);
+    expect(result.records).toHaveLength(cpscRecalls.length);
     expect(result.errors).toEqual([]);
-    for (const draft of result.drafts) {
+    for (const { draft } of result.records) {
       expect(draft.sourceId).toBeTruthy();
       expect(draft.title).toBeTruthy();
       expect(draft.productName).toBeTruthy();
@@ -26,9 +26,13 @@ describe('cpsc adapter', () => {
       expect(draft.recalledAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(Array.isArray(draft.identifiers)).toBe(true);
     }
-    expect(result.drafts.some((draft) => draft.identifiers.some((id) => id.kind === 'gtin'))).toBe(
-      true,
-    );
+    expect(
+      result.records.some(({ draft }) => draft.identifiers.some((id) => id.kind === 'gtin')),
+    ).toBe(true);
+    // The raw record keeps fields the draft drops, e.g. CPSC's nested Products.
+    const first = result.records[0];
+    expect(first?.raw).toHaveProperty('Products');
+    expect(first?.raw).not.toEqual(first?.draft);
   });
 
   it('skips a malformed record with an error instead of throwing', async () => {
@@ -38,7 +42,7 @@ describe('cpsc adapter', () => {
 
     const result = await cpscAdapter.fetchDrafts(context(fetchImpl));
 
-    expect(result.drafts).toHaveLength(cpscRecalls.length);
+    expect(result.records).toHaveLength(cpscRecalls.length);
     expect(result.errors).toHaveLength(1);
     expect(result.errors[0]).toMatch(/cpsc: record 6 skipped/);
   });
@@ -48,7 +52,7 @@ describe('cpsc adapter', () => {
 
     const result = await cpscAdapter.fetchDrafts(context(fetchImpl));
 
-    expect(result.drafts).toEqual([]);
+    expect(result.records).toEqual([]);
     expect(result.errors[0]).toMatch(/cpsc: fetch failed: HTTP 400/);
   });
 });

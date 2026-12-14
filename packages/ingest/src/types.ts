@@ -24,10 +24,23 @@ export interface SourceAdapter {
   fetchDrafts(ctx: FetchContext): Promise<IngestResult>;
 }
 
+/**
+ * One accepted source record, keeping both representations.
+ *
+ * `raw` is the parsed upstream record exactly as received: a JSON object for
+ * JSON feeds, or the XML/Atom entry node for XML feeds. `draft` is the
+ * normalized RecallDraft derived from it. Persisting both keeps the audit
+ * trail complete even when normalization drops fields.
+ */
+export interface IngestRecord {
+  raw: unknown;
+  draft: RecallDraft;
+}
+
 /** Outcome of one adapter pull. `errors` never contains payloads or secrets. */
 export interface IngestResult {
   source: SourceId;
-  drafts: RecallDraft[];
+  records: IngestRecord[];
   errors: string[];
   fetchedAt: string;
 }

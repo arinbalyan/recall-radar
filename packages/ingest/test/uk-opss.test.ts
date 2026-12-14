@@ -15,8 +15,8 @@ describe('uk-opss adapter', () => {
 
     expect(result.source).toBe('uk-opss');
     expect(result.errors).toEqual([]);
-    expect(result.drafts).toHaveLength(5);
-    for (const draft of result.drafts) {
+    expect(result.records).toHaveLength(5);
+    for (const { draft } of result.records) {
       expect(draft.sourceId).toBeTruthy();
       expect(draft.title).toBeTruthy();
       expect(draft.productName).toBeTruthy();
@@ -25,6 +25,9 @@ describe('uk-opss adapter', () => {
       expect(SEVERITIES).toContain(draft.severity);
       expect(PRODUCT_CATEGORIES).toContain(draft.category);
     }
+    // The raw node is the parsed Atom entry, keeping fields the draft drops.
+    expect(result.records[0]?.raw).toHaveProperty('link');
+    expect(result.records[0]?.raw).not.toEqual(result.records[0]?.draft);
   });
 
   it('skips a malformed entry and keeps the rest', async () => {
@@ -36,7 +39,7 @@ describe('uk-opss adapter', () => {
 
     const result = await ukOpssAdapter.fetchDrafts(context(fetchImpl));
 
-    expect(result.drafts).toHaveLength(5);
+    expect(result.records).toHaveLength(5);
     expect(result.errors).toHaveLength(1);
     expect(result.errors[0]).toMatch(/uk-opss: entry 6 skipped/);
   });
@@ -46,7 +49,7 @@ describe('uk-opss adapter', () => {
 
     const result = await ukOpssAdapter.fetchDrafts(context(fetchImpl));
 
-    expect(result.drafts).toEqual([]);
+    expect(result.records).toEqual([]);
     expect(result.errors[0]).toMatch(/uk-opss: fetch failed: HTTP 400/);
   });
 });

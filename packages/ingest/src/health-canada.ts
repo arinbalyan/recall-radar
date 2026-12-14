@@ -10,7 +10,7 @@ import {
   truncate,
   xmlText,
 } from './support';
-import type { FetchContext, IngestResult, SourceAdapter } from './types';
+import type { FetchContext, IngestRecord, IngestResult, SourceAdapter } from './types';
 
 const SOURCE: SourceId = 'health-canada';
 
@@ -109,7 +109,7 @@ export function createHealthCanadaAdapter(
     endpoints: feeds.map((feed) => feed.url),
     async fetchDrafts(ctx: FetchContext): Promise<IngestResult> {
       const fetchedAt = ctx.now.toISOString();
-      const drafts: RecallDraft[] = [];
+      const records: IngestRecord[] = [];
       const errors: string[] = [];
       const parser = new XMLParser({
         ignoreAttributes: false,
@@ -135,7 +135,7 @@ export function createHealthCanadaAdapter(
               return;
             }
             const draft = normalizeHealthCanadaItem(entry, feed);
-            if (draft) drafts.push(draft);
+            if (draft) records.push({ raw: entry, draft });
             else {
               errors.push(
                 `health-canada ${feed.label}: item ${index + 1} skipped: missing title, id or date`,
@@ -148,7 +148,7 @@ export function createHealthCanadaAdapter(
         }
       }
 
-      return createResult(SOURCE, fetchedAt, drafts, errors);
+      return createResult(SOURCE, fetchedAt, records, errors);
     },
   };
 }
