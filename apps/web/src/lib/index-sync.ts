@@ -1,5 +1,5 @@
 import { recallSchema, type Recall } from '@recallradar/core';
-import { getIndexMeta, replaceRecallIndex } from '../db/db';
+import { getIndexMeta, getSetting, replaceRecallIndex } from '../db/db';
 
 /**
  * Download the public recall index into IndexedDB.
@@ -160,6 +160,30 @@ export async function syncRecallIndex(
     return { status: 'updated', version: manifest.version, total: manifest.total };
   } catch {
     return { status: 'offline', cachedVersion: cached?.version ?? null };
+  }
+}
+
+/**
+ * API origin for a sync: the saved setting wins, then the build-time env.
+ * An explicitly saved empty string means "not configured" (no env fallback).
+ */
+export async function resolveApiBaseUrl(): Promise<string | undefined> {
+  const stored = await getSetting('apiBaseUrl');
+  const fromEnv = import.meta.env['VITE_API_BASE_URL'];
+  return stored ?? (typeof fromEnv === 'string' ? fromEnv : undefined);
+}
+
+/** One human-readable line for the result of a manual index sync. */
+export function syncMessageFor(result: SyncRecallIndexResult): string {
+  switch (result.status) {
+    case 'not-configured':
+      return 'Set an API URL in Settings first.';
+    case 'offline':
+      return 'Offline: keeping the cached index.';
+    case 'current':
+      return 'Index is already current.';
+    case 'updated':
+      return `Index updated (${result.total} recalls).`;
   }
 }
 
