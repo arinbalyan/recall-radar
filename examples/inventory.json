@@ -1,0 +1,82 @@
+[
+  {
+    "id": "inv-gtin-grinder",
+    "label": "Northwind Burr Coffee Grinder",
+    "brand": "Northwind",
+    "model": "NW-CG500",
+    "category": "consumer-product",
+    "identifiers": [{ "kind": "gtin", "value": "012345678905", "source": "structured" }],
+    "purchaseDate": "2023-11-20",
+    "notes": "Matte black burr grinder, 500 W.",
+    "createdAt": "2024-01-05T09:00:00.000Z"
+  },
+  {
+    "id": "inv-vin-roadster",
+    "label": "Kestrel Roadster 2.0",
+    "brand": "Kestrel Motors",
+    "model": "Roadster 2.0",
+    "category": "vehicle",
+    "identifiers": [{ "kind": "vin", "value": "1hgcm82633a004352", "source": "structured" }],
+    "purchaseDate": "2023-05-20",
+    "createdAt": "2024-01-06T10:00:00.000Z"
+  },
+  {
+    "id": "inv-ndc-inhaler",
+    "label": "Breathewell Albuterol Inhaler 90 mcg",
+    "brand": "Breathewell",
+    "model": "BW-90",
+    "category": "drug",
+    "identifiers": [{ "kind": "ndc", "value": "12345-6789-0", "source": "structured" }],
+    "purchaseDate": "2024-02-01",
+    "createdAt": "2024-02-02T08:30:00.000Z"
+  },
+  {
+    "id": "inv-brand-model-headphones",
+    "label": "Lumen Audio Halo X2 Headphones",
+    "brand": "Lumen Audio, Inc.",
+    "model": "halo x2",
+    "identifiers": [],
+    "createdAt": "2024-03-01T12:00:00.000Z"
+  },
+  {
+    "id": "inv-brand-model-category-stroller",
+    "label": "Pip & Puff Cloud S3 Stroller",
+    "brand": "Pip & Puff",
+    "model": "Cloud S3",
+    "category": "child-product",
+    "identifiers": [],
+    "purchaseDate": "2023-11-02",
+    "createdAt": "2023-11-03T09:15:00.000Z"
+  },
+  {
+    "id": "inv-possible-camera",
+    "label": "Solis Optics Action Camera",
+    "brand": "Solis Optics",
+    "model": "AC-500",
+    "category": "consumer-product",
+    "identifiers": [],
+    "purchaseDate": "2024-01-10",
+    "notes": "4K action camera with a waterproof case.",
+    "createdAt": "2024-01-11T14:00:00.000Z"
+  },
+  {
+    "id": "inv-weak-charger",
+    "label": "Zeta QM-9 Fast Charger",
+    "brand": "Zeta",
+    "model": "QM-9",
+    "category": "consumer-product",
+    "identifiers": [],
+    "notes": "Compact USB-C wall charger.",
+    "createdAt": "2024-02-14T11:00:00.000Z"
+  },
+  {
+    "id": "inv-weak-kettle",
+    "label": "Ember Electric Kettle",
+    "brand": "Ember Home",
+    "model": "EK-7",
+    "category": "consumer-product",
+    "identifiers": [],
+    "notes": "Stainless steel kettle with auto shutoff.",
+    "createdAt": "2024-02-20T16:45:00.000Z"
+  }
+]

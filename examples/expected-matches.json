@@ -1,0 +1,97 @@
+{
+  "description": "Golden expectations for examples/inventory.json matched against examples/recalls.json. `matches` is the automatic list (no weak matches). `searchOnly` is returned only when the caller passes { includeWeak: true } - an explicit user search. This file is the source of truth for packages/core/test/examples.test.ts.",
+  "matches": {
+    "inv-gtin-grinder": [
+      {
+        "recallId": "r-gtin-grinder",
+        "tier": 0,
+        "shouldAlert": true,
+        "reasonIncludes": ["exact GTIN match"]
+      }
+    ],
+    "inv-vin-roadster": [
+      {
+        "recallId": "r-vin-roadster",
+        "tier": 0,
+        "shouldAlert": true,
+        "reasonIncludes": ["exact VIN match"]
+      }
+    ],
+    "inv-ndc-inhaler": [
+      {
+        "recallId": "r-ndc-inhaler",
+        "tier": 0,
+        "shouldAlert": true,
+        "reasonIncludes": ["exact NDC match"]
+      }
+    ],
+    "inv-brand-model-headphones": [
+      {
+        "recallId": "r-brand-model-headphones",
+        "tier": 1,
+        "shouldAlert": true,
+        "reasonIncludes": ["brand matches", "model matches"]
+      }
+    ],
+    "inv-brand-model-category-stroller": [
+      {
+        "recallId": "r-brand-model-category-stroller",
+        "tier": 1,
+        "shouldAlert": true,
+        "reasonIncludes": ["brand matches", "model matches", "category agrees"]
+      }
+    ],
+    "inv-possible-camera": [
+      {
+        "recallId": "r-possible-camera",
+        "tier": 2,
+        "shouldAlert": false,
+        "reasonIncludes": [
+          "brand matches",
+          "model token overlap: ac",
+          "category agrees",
+          "recall date after purchase"
+        ]
+      }
+    ],
+    "inv-weak-charger": [],
+    "inv-weak-kettle": []
+  },
+  "searchOnly": {
+    "inv-brand-model-category-stroller": [
+      {
+        "recallId": "r-category-conflict-stroller",
+        "tier": 3,
+        "shouldAlert": false,
+        "reasonIncludes": [
+          "demoted: category conflict",
+          "category conflicts: child-product vs food"
+        ]
+      }
+    ],
+    "inv-possible-camera": [
+      {
+        "recallId": "r-date-demoted-camera",
+        "tier": 3,
+        "shouldAlert": false,
+        "reasonIncludes": ["demoted: purchase date", "purchased after recall announcement"]
+      }
+    ],
+    "inv-weak-charger": [
+      {
+        "recallId": "r-weak-charger",
+        "tier": 3,
+        "shouldAlert": false,
+        "reasonIncludes": ["description similarity"]
+      }
+    ],
+    "inv-weak-kettle": [
+      {
+        "recallId": "r-weak-kettle",
+        "tier": 3,
+        "shouldAlert": false,
+        "reasonIncludes": ["description similarity"]
+      }
+    ]
+  }
+}
