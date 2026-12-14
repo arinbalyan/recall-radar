@@ -29,14 +29,14 @@
 
 ## 4. Fixtures and source adapters (M2–M3)
 
-- [ ] 4.1 Capture trimmed live payloads for all five sources into `fixtures/<source>/` with a README and no personal data or secrets. Verify: every fixture parses as JSON/XML/RSS/Atom and contains no URLs with tokens.
-- [ ] 4.2 Define `SourceAdapter`, `FetchContext`, the registry and a shared HTTP helper (User-Agent, timeout, retry with backoff). Verify: unit tests for timeout, retry limit and User-Agent header.
-- [ ] 4.3 Implement the CPSC adapter. Verify: fixture test normalizes records and a malformed record is skipped, not fatal.
-- [ ] 4.4 Implement the openFDA adapter for food, drug and device. Verify: fixture tests per endpoint, optional key path tested with and without a key.
-- [ ] 4.5 Implement the NHTSA adapter and VIN-decode helper. Verify: fixture test and 17-character VIN validation; document whether a VIN-specific recall endpoint exists.
-- [ ] 4.6 Implement the Health Canada RSS adapter(s). Verify: fixture test parses each configured category feed.
-- [ ] 4.7 Implement the UK OPSS Atom adapter. Verify: fixture test normalizes entries and handles missing fields.
-- [ ] 4.8 Write `docs/data-sources.md` with endpoint, status, fields used, limits and blocked sources. Verify: each adapter's endpoints match the doc.
+- [x] 4.1 Capture trimmed live payloads for all five sources into `fixtures/<source>/` with a README and no personal data or secrets. Verify: every fixture parses as JSON/XML/RSS/Atom and contains no URLs with tokens.
+- [x] 4.2 Define `SourceAdapter`, `FetchContext`, the registry and a shared HTTP helper (User-Agent, timeout, retry with backoff). Verify: unit tests for timeout, retry limit and User-Agent header.
+- [x] 4.3 Implement the CPSC adapter. Verify: fixture test normalizes records and a malformed record is skipped, not fatal.
+- [x] 4.4 Implement the openFDA adapter for food, drug and device. Verify: fixture tests per endpoint, optional key path tested with and without a key.
+- [x] 4.5 Implement the NHTSA adapter and VIN-decode helper. Verify: fixture test and 17-character VIN validation; document whether a VIN-specific recall endpoint exists.
+- [x] 4.6 Implement the Health Canada RSS adapter(s). Verify: fixture test parses each configured category feed.
+- [x] 4.7 Implement the UK OPSS Atom adapter. Verify: fixture test normalizes entries and handles missing fields.
+- [x] 4.8 Write `docs/data-sources.md` with endpoint, status, fields used, limits and blocked sources. Verify: each adapter's endpoints match the doc.
 
 ## 5. Database, ingest pipeline and API (M3)
 
@@ -62,7 +62,7 @@
 
 ## 7. Dedupe tuning, integration and release (M5)
 
-- [ ] 7.1 Create `examples/demo-inventory.json` and `examples/expected-matches.json`; add a test that runs them through the matcher. Verify: expected matches (including one weak possible case) are reproduced exactly.
+- [x] 7.1 Create `examples/demo-inventory.json` and `examples/expected-matches.json`; add a test that runs them through the matcher. Verify: expected matches (including one weak possible case) are reproduced exactly.
 - [ ] 7.2 Add a cross-source dedupe integration test using overlapping CPSC/Health Canada fixtures. Verify: one canonical recall with the identifier union and both links.
 - [ ] 7.3 Run the full acceptance suite: unit, integration, Playwright and boundary checks. Verify: all green in one `pnpm test && pnpm test:e2e` run.
 - [ ] 7.4 Verify modularity: remove `apps/web`, confirm `apps/api` still builds; inspect `core` imports. Verify: both commands documented in the test plan.
