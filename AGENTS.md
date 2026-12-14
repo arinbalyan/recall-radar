@@ -32,26 +32,26 @@ Reserved for later (do not create): `packages/ingest-eu`, `packages/ingest-au`,
 
 Requires Node >= 20 and pnpm (see `package.json` for the pinned version).
 
-| Task                       | Command                                                                     |
-| -------------------------- | --------------------------------------------------------------------------- |
-| Install                    | `pnpm install`                                                              |
-| Dev (web + api)            | `pnpm dev`                                                                  |
-| Dev web only               | `pnpm --filter @recallradar/web dev`                                        |
-| Dev api only               | `pnpm --filter @recallradar/api dev`                                        |
-| Build all                  | `pnpm build`                                                                |
-| Test all                   | `pnpm test`                                                                 |
-| E2E (Playwright)           | `pnpm test:e2e`                                                             |
-| Lint                       | `pnpm lint`                                                                 |
-| Typecheck                  | `pnpm typecheck`                                                            |
-| DB generate migration      | `pnpm db:generate`                                                          |
-| DB migrate (local D1)      | `pnpm db:migrate:local`                                                     |
-| DB migrate (remote D1)     | `pnpm db:migrate:remote`                                                    |
-| Ingest locally             | `pnpm ingest`                                                               |
-| Ingest one source          | `pnpm ingest -- --source cpsc`                                              |
-| Live smoke tests (network) | `pnpm test:smoke`                                                           |
-| Deploy API                 | `pnpm deploy:api`                                                           |
-| Deploy web                 | `pnpm deploy:web`                                                           |
-| Validate OpenSpec change   | `pnpm openspec:validate` (`openspec validate add-recallradar-mvp --strict`) |
+| Task                       | Command                                                |
+| -------------------------- | ------------------------------------------------------ |
+| Install                    | `pnpm install`                                         |
+| Dev (web + api)            | `pnpm dev`                                             |
+| Dev web only               | `pnpm --filter @recallradar/web dev`                   |
+| Dev api only               | `pnpm --filter @recallradar/api dev`                   |
+| Build all                  | `pnpm build`                                           |
+| Test all                   | `pnpm test`                                            |
+| E2E (Playwright)           | `pnpm test:e2e`                                        |
+| Lint                       | `pnpm lint`                                            |
+| Typecheck                  | `pnpm typecheck`                                       |
+| DB generate migration      | `pnpm db:generate`                                     |
+| DB migrate (local D1)      | `pnpm db:migrate:local`                                |
+| DB migrate (remote D1)     | `pnpm db:migrate:remote`                               |
+| Ingest locally             | `pnpm ingest`                                          |
+| Ingest one source          | `pnpm ingest -- --source cpsc`                         |
+| Live smoke tests (network) | `pnpm test:smoke`                                      |
+| Deploy API                 | `pnpm deploy:api`                                      |
+| Deploy web                 | `pnpm deploy:web`                                      |
+| Validate OpenSpec specs    | `pnpm openspec:validate` (`openspec validate --specs`) |
 
 CI is offline: it runs lint, typecheck, unit tests and build against recorded fixtures.
 Live smoke tests are opt-in and never required.

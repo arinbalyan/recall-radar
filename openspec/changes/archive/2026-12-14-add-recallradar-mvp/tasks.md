@@ -51,24 +51,24 @@
 
 ## 6. Web app: inventory, matching UI, PWA (M4)
 
-- [ ] 6.1 Define Dexie tables (`items`, `indexShards`, `indexMeta`, `settings`) and repositories. Verify: tests with fake-indexeddb for CRUD, persistence and export/import round trip.
-- [ ] 6.2 Implement the API client and index sync (manifest, version check, shard download). Verify: mocked-fetch tests for first sync, up-to-date skip and error with previous index retained.
+- [x] 6.1 Define Dexie tables (`items`, `indexShards`, `indexMeta`, `settings`) and repositories. Verify: tests with fake-indexeddb for CRUD, persistence and export/import round trip.
+- [x] 6.2 Implement the API client and index sync (manifest, version check, shard download). Verify: mocked-fetch tests for first sync, up-to-date skip and error with previous index retained.
 - [x] 6.3 Build inventory list, edit and delete with the manual add form. Verify: component tests and Playwright add-then-reload persistence.
-- [ ] 6.4 Build barcode scanning (BarcodeDetector + JS fallback) and VIN entry with the explicit NHTSA disclosure. Verify: tests for both decode paths, denied camera and no request when decoding is declined.
-- [ ] 6.5 Build the match list: tier labels, severity, hazard, remedy, reasons, official links, "Possible match, confirm" without alert styling. Verify: component tests per tier and a link assertion.
-- [ ] 6.6 Add PWA manifest, icons and injectManifest service worker. Verify: Playwright offline reload shows inventory and last index.
+- [x] 6.4 Build barcode scanning (BarcodeDetector + JS fallback) and VIN entry with the explicit NHTSA disclosure. Verify: tests for both decode paths, denied camera and no request when decoding is declined.
+- [x] 6.5 Build the match list: tier labels, severity, hazard, remedy, reasons, official links, "Possible match, confirm" without alert styling. Verify: component tests per tier and a link assertion.
+- [x] 6.6 Add PWA manifest, icons and injectManifest service worker. Verify: Playwright offline reload shows inventory and last index.
 - [x] 6.7 Add the privacy acceptance test: adding an item issues no inventory-bearing network request. Verify: Playwright intercepts all requests and asserts none contain inventory fields.
-- [ ] 6.8 Write `docs/privacy.md` with the data-flow table and the third-party disclosure rules. Verify: doc matches the network test behavior.
+- [x] 6.8 Write `docs/privacy.md` with the data-flow table and the third-party disclosure rules. Verify: doc matches the network test behavior.
 
 ## 7. Dedupe tuning, integration and release (M5)
 
 - [x] 7.1 Create `examples/demo-inventory.json` and `examples/expected-matches.json`; add a test that runs them through the matcher. Verify: expected matches (including one weak possible case) are reproduced exactly.
-- [ ] 7.2 Add a cross-source dedupe integration test using overlapping CPSC/Health Canada fixtures. Verify: one canonical recall with the identifier union and both links.
-- [ ] 7.3 Run the full acceptance suite: unit, integration, Playwright and boundary checks. Verify: all green in one `pnpm test && pnpm test:e2e` run.
-- [ ] 7.4 Verify modularity: remove `apps/web`, confirm `apps/api` still builds; inspect `core` imports. Verify: both commands documented in the test plan.
-- [ ] 7.5 Finalize `README.md` (non-goals, quick start), `docs/architecture.md`, `docs/data-sources.md`, `docs/matching.md`, `docs/privacy.md`. Verify: every documented command runs; links resolve.
-- [ ] 7.6 Add `wrangler.toml` for the API (D1 binding, daily cron), Pages config for the web app, and deploy instructions without secrets. Verify: `wrangler deploy --dry-run` succeeds for the API.
-- [ ] 7.7 Run `openspec validate --strict`, tick this file, and archive the change. Verify: `openspec list --specs` shows the five capabilities after archiving.
+- [x] 7.2 Add a cross-source dedupe integration test using overlapping CPSC/Health Canada fixtures. Verify: one canonical recall with the identifier union and both links.
+- [x] 7.3 Run the full acceptance suite: unit, integration, Playwright and boundary checks. Verify: all green in one `pnpm test && pnpm test:e2e` run.
+- [x] 7.4 Verify modularity: remove `apps/web`, confirm `apps/api` still builds; inspect `core` imports. Verify: both commands documented in the test plan.
+- [x] 7.5 Finalize `README.md` (non-goals, quick start), `docs/architecture.md`, `docs/data-sources.md`, `docs/matching.md`, `docs/privacy.md`. Verify: every documented command runs; links resolve.
+- [x] 7.6 Add `wrangler.toml` for the API (D1 binding, daily cron), Pages config for the web app, and deploy instructions without secrets. Verify: `wrangler deploy --dry-run` succeeds for the API.
+- [x] 7.7 Run `openspec validate --strict`, tick this file, and archive the change. Verify: `openspec list --specs` shows the five capabilities after archiving.
 
 ## Workflow follow-up
 
