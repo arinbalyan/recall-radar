@@ -2,11 +2,10 @@ import { extractIdentifiers, normalizeGtin, normalizeNdc, normalizeVin } from '@
 import type {
   Identifier,
   ProductCategory,
-  RecallDraft,
   Severity,
   SourceId,
 } from '@recallradar/core';
-import type { IngestResult } from './types';
+import type { IngestRecord, IngestResult } from './types';
 
 /** Longest free-text field kept from a source payload. */
 export const MAX_FIELD_LENGTH = 2000;
@@ -160,10 +159,10 @@ export function extractedIdentifiers(...texts: (string | undefined)[]): Identifi
 export function createResult(
   source: SourceId,
   fetchedAt: string,
-  drafts: RecallDraft[] = [],
+  records: IngestRecord[] = [],
   errors: string[] = [],
 ): IngestResult {
-  return { source, drafts, errors, fetchedAt };
+  return { source, records, errors, fetchedAt };
 }
 
 /**

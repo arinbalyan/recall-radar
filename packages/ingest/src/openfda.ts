@@ -9,7 +9,7 @@ import {
   toCalendarDate,
   truncate,
 } from './support';
-import type { FetchContext, IngestResult, SourceAdapter } from './types';
+import type { FetchContext, IngestRecord, IngestResult, SourceAdapter } from './types';
 
 const SOURCE: SourceId = 'openfda';
 
@@ -134,7 +134,7 @@ export const openFdaAdapter: SourceAdapter = {
   endpoints: OPENFDA_ENDPOINTS.map((endpoint) => endpoint.url),
   async fetchDrafts(ctx: FetchContext): Promise<IngestResult> {
     const fetchedAt = ctx.now.toISOString();
-    const drafts: RecallDraft[] = [];
+    const records: IngestRecord[] = [];
     const errors: string[] = [];
 
     for (const endpoint of OPENFDA_ENDPOINTS) {
@@ -156,7 +156,7 @@ export const openFdaAdapter: SourceAdapter = {
             return;
           }
           const draft = normalizeOpenFdaRecord(entry, endpoint.url, endpoint.category);
-          if (draft) drafts.push(draft);
+          if (draft) records.push({ raw: entry, draft });
           else {
             errors.push(
               `openfda ${label}: record ${index + 1} skipped: missing recall number or recall date`,
@@ -169,6 +169,6 @@ export const openFdaAdapter: SourceAdapter = {
       }
     }
 
-    return createResult(SOURCE, fetchedAt, drafts, errors);
+    return createResult(SOURCE, fetchedAt, records, errors);
   },
 };

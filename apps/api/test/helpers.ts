@@ -57,7 +57,13 @@ export function ingestResult(
   drafts: RecallDraft[],
   errors: string[] = [],
 ): IngestResult {
-  return { source, drafts, errors, fetchedAt: '2026-12-14T00:00:00.000Z' };
+  return {
+    source,
+    // A stand-in upstream payload: the draft wrapped in a source-only envelope.
+    records: drafts.map((draft) => ({ raw: { upstream: draft }, draft })),
+    errors,
+    fetchedAt: '2026-12-14T00:00:00.000Z',
+  };
 }
 
 /** FetchContext whose network is disabled: pipeline tests never touch HTTP. */
@@ -142,6 +148,8 @@ export function createFakeDeps(recalls: Recall[], health: SourceHealth[] = []): 
 interface StoredRecord {
   hash: string;
   dedupeKey: string;
+  raw: unknown;
+  normalized: RecallDraft;
 }
 
 export interface RecordedRun {
@@ -184,12 +192,18 @@ export class FakePipelineStore implements PipelineStore {
 
   async upsertSourceRecord(input: SourceRecordUpsert): Promise<SourceRecordWriteResult> {
     const key = `${input.source}\u0000${input.sourceId}`;
-    const hash = JSON.stringify(input.normalized);
+    // Mirror the D1 repository: the content hash covers the raw payload.
+    const hash = JSON.stringify(input.raw);
     const current = this.records.get(key);
     if (current?.hash === hash) {
       return { status: 'unchanged', affectedDedupeKeys: [] };
     }
-    this.records.set(key, { hash, dedupeKey: input.dedupeKey });
+    this.records.set(key, {
+      hash,
+      dedupeKey: input.dedupeKey,
+      raw: input.raw,
+      normalized: input.normalized,
+    });
     this.writes += 1;
     return {
       status: current === undefined ? 'inserted' : 'updated',

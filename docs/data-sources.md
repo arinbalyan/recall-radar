@@ -49,6 +49,7 @@ danger (death, serious injury, fire, drowning, choking, ...). The shared enum ha
   (`"[{'Name': 'Acme'}]"`), not JSON. The adapter reads the first named value with a targeted
   regex and never evaluates the string.
 - **Skip rule:** no `RecallID`, title or parseable `RecallDate` -> record skipped and counted.
+- **Raw payload:** the parsed JSON record object exactly as it appears in the feed array.
 
 ## openFDA
 
@@ -66,6 +67,7 @@ danger (death, serious injury, fire, drowning, choking, ...). The shared enum ha
   rate limits. Anonymous access works.
 - **Lot codes:** `code_info` is free text. Lot codes are deliberately not parsed; the user is
   shown the notice and asked to check the lot.
+- **Raw payload:** the parsed JSON enforcement record object from `results[]`.
 
 ## NHTSA
 
@@ -85,6 +87,7 @@ danger (death, serious injury, fire, drowning, choking, ...). The shared enum ha
   `recallsByVehicle?vin=...` returns HTTP 400 (make/model/year required) and
   `recallsByVin?vin=...` returns HTTP 403. A user flow must decode the VIN and then query by
   the decoded make/model/year.
+- **Raw payload:** the parsed JSON `recallsByVehicle` record object.
 
 ## Health Canada
 
@@ -98,6 +101,7 @@ danger (death, serious injury, fire, drowning, choking, ...). The shared enum ha
   The adapter maps that origin to `https://recalls-rappels.canada.ca` and leaves every other
   host untouched.
 - **Skip rule:** missing title, id or `pubDate` -> item skipped and counted.
+- **Raw payload:** the parsed RSS `<item>` node as produced by `fast-xml-parser`.
 
 ## UK OPSS
 
@@ -107,6 +111,7 @@ danger (death, serious injury, fire, drowning, choking, ...). The shared enum ha
   `summary`/`content` to `hazard` when present.
 - **Severity limits:** risk assessments live on the linked GOV.UK page, not in the Atom feed,
   so most entries fall back to `medium`.
+- **Raw payload:** the parsed Atom `<entry>` node as produced by `fast-xml-parser`.
 
 ## Identity lookups (user-initiated, never ingest)
 

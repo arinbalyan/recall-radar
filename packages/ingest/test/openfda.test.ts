@@ -22,17 +22,20 @@ describe('openfda adapter', () => {
 
     expect(result.source).toBe('openfda');
     expect(result.errors).toEqual([]);
-    expect(result.drafts).toHaveLength(15);
-    expect(new Set(result.drafts.map((draft) => draft.category))).toEqual(
+    expect(result.records).toHaveLength(15);
+    expect(new Set(result.records.map(({ draft }) => draft.category))).toEqual(
       new Set(['food', 'drug', 'medical-device']),
     );
-    for (const draft of result.drafts) {
+    for (const { draft } of result.records) {
       expect(draft.sourceId).toBeTruthy();
       expect(draft.title).toBeTruthy();
       expect(draft.productName).toBeTruthy();
       expect(draft.sourceUrl).toContain('api.fda.gov');
       expect(draft.recalledAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
+    // The raw record keeps fields the draft drops, e.g. the FDA classification.
+    expect(result.records[0]?.raw).toHaveProperty('classification');
+    expect(result.records[0]?.raw).not.toEqual(result.records[0]?.draft);
   });
 
   it('uses the anonymous endpoint when no API key is configured', async () => {
@@ -69,7 +72,7 @@ describe('openfda adapter', () => {
 
     const result = await openFdaAdapter.fetchDrafts(context(fetchImpl));
 
-    expect(result.drafts).toHaveLength(15);
+    expect(result.records).toHaveLength(15);
     expect(result.errors).toHaveLength(1);
     expect(result.errors[0]).toMatch(/openfda food: record 6 skipped/);
   });
@@ -84,7 +87,7 @@ describe('openfda adapter', () => {
 
     const result = await openFdaAdapter.fetchDrafts(context(fetchImpl));
 
-    expect(result.drafts).toHaveLength(10);
+    expect(result.records).toHaveLength(10);
     expect(result.errors[0]).toMatch(/openfda drug: fetch failed: HTTP 400/);
   });
 });

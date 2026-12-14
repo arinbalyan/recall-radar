@@ -93,4 +93,39 @@ describe('runIngest', () => {
     expect(summary.sources[0]).toMatchObject({ status: 'error', drafts: 0, errors: 1 });
     expect(store.runs[0]?.error).toContain('HTTP 503');
   });
+
+  it('stores the raw payload and updates when only the raw payload changes', async () => {
+    const store = new FakePipelineStore();
+    const draft = makeDraft({ sourceId: 'raw-1', productName: 'Raw Widget' });
+    let raw: Record<string, unknown> = {
+      RecallID: 'raw-1',
+      Products: "[{'Name': 'Raw Widget'}]",
+      UpstreamOnly: 'first',
+    };
+    const adapters = [
+      makeAdapter('cpsc', async () => ({
+        source: 'cpsc',
+        records: [{ raw, draft }],
+        errors: [],
+        fetchedAt: '2026-12-14T00:00:00.000Z',
+      })),
+    ];
+    const key = 'cpsc\u0000raw-1';
+
+    await runIngest({ adapters, ctx: fakeContext(), store });
+
+    // The store receives the upstream object, not the normalized draft.
+    expect(store.records.get(key)?.raw).toEqual(raw);
+    expect(store.records.get(key)?.raw).not.toEqual(draft);
+    expect(store.records.get(key)?.normalized).toEqual(draft);
+
+    // Same draft, changed raw payload: the content hash changes, so it updates.
+    raw = { ...raw, UpstreamOnly: 'second' };
+    const second = await runIngest({ adapters, ctx: fakeContext(), store });
+
+    expect(store.records.get(key)?.raw).toEqual(raw);
+    expect(store.records.get(key)?.normalized).toEqual(draft);
+    expect(second.sources[0]?.affected).toBe(1);
+    expect(store.runs.at(-1)?.status).toBe('ok');
+  });
 });

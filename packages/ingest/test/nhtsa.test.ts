@@ -21,13 +21,16 @@ describe('nhtsa adapter', () => {
 
     expect(result.source).toBe('nhtsa');
     expect(result.errors).toEqual([]);
-    expect(result.drafts).toHaveLength(recallsPayload.results.length);
-    for (const draft of result.drafts) {
+    expect(result.records).toHaveLength(recallsPayload.results.length);
+    for (const { draft } of result.records) {
       expect(draft.category).toBe('vehicle');
       expect(draft.sourceId).toBeTruthy();
       expect(draft.sourceUrl).toContain('nhtsa.gov');
       expect(draft.recalledAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
+    // The raw record keeps fields the draft drops, e.g. the recall Component.
+    expect(result.records[0]?.raw).toHaveProperty('Component');
+    expect(result.records[0]?.raw).not.toEqual(result.records[0]?.draft);
   });
 
   it('skips a malformed recall record', async () => {
@@ -39,7 +42,7 @@ describe('nhtsa adapter', () => {
 
     const result = await adapter.fetchDrafts(context(routedFetch(payload)));
 
-    expect(result.drafts).toHaveLength(recallsPayload.results.length);
+    expect(result.records).toHaveLength(recallsPayload.results.length);
     expect(result.errors).toHaveLength(1);
     expect(result.errors[0]).toMatch(/nhtsa: record 6 skipped/);
   });
