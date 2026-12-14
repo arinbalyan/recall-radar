@@ -38,7 +38,13 @@ const SECONDARY_BUTTON =
   'rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50';
 
 function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : 'Something went wrong.';
+  if (error instanceof Error) return error.message;
+  // DOMException is not an Error subclass in every environment (notably jsdom).
+  if (typeof error === 'object' && error !== null && 'message' in error) {
+    const message = (error as { message: unknown }).message;
+    if (typeof message === 'string' && message !== '') return message;
+  }
+  return 'Something went wrong.';
 }
 
 interface DetectedBarcode {
